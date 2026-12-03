@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+wandb/
+outputs/
+*.mp4
+*.ckpt
+.DS_Store
