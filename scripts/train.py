@@ -103,7 +103,20 @@ def train(args: argparse.Namespace) -> None:
         avg_loss = epoch_loss / max(steps_in_epoch, 1)
         print(f"--- Epoch {epoch} finished | avg_loss={avg_loss:.4f} ---")
 
-        #torch.save(...) ブロックを配置する
+
+        os.makedirs(args.save_dir, exist_ok=True)
+        save_path = os.path.join(args.save_dir, "diffusion_policy_pusht.pt")
+        checkpoint = {
+            "epoch": epoch,
+            "model_state_dict": policy.state_dict(),
+            "ema_state_dict": ema.ema_model.state_dict(),
+            "stats": dataset.stats,
+            "config": {
+                "obs_horizon": args.obs_horizon,
+                "pred_horizon": args.pred_horizon,
+                "num_train_timesteps": args.num_train_timesteps,
+            },
+        }
         torch.save(checkpoint, save_path)
         print(f"Checkpoint saved to: {save_path}")
 
