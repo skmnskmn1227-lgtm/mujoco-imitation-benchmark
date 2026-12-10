@@ -103,6 +103,10 @@ def train(args: argparse.Namespace) -> None:
         avg_loss = epoch_loss / max(steps_in_epoch, 1)
         print(f"--- Epoch {epoch} finished | avg_loss={avg_loss:.4f} ---")
 
+        #torch.save(...) ブロックを配置する
+        torch.save(checkpoint, save_path)
+        print(f"Checkpoint saved to: {save_path}")
+
         if args.max_steps > 0 and global_step >= args.max_steps:
             break
 
